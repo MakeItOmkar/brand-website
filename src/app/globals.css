@@ -41,6 +41,7 @@
   --color-info-foreground: var(--info-foreground);
   --font-display: var(--font-heading);
   --font-sans: var(--font-body);
+  --font-mono: var(--font-technical);
   --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -113,8 +114,9 @@
   --grid-gap: clamp(1.25rem, 2vw, 1.75rem);
   --grid-gap-relaxed: clamp(1.75rem, 3vw, 2.5rem);
 
-  --font-heading: var(--font-manrope), Arial, Helvetica, sans-serif;
-  --font-body: var(--font-dm-sans), Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
+  --font-technical: var(--font-geist-mono), "Courier New", monospace;
   --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;

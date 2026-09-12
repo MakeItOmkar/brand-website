@@ -11,6 +11,7 @@ The base component rules are documented in [`docs/ui-primitives.md`](docs/ui-pri
 The motion system is documented in [`docs/motion-system.md`](docs/motion-system.md).
 The iconography system is documented in [`docs/iconography-system.md`](docs/iconography-system.md).
 The component architecture is documented in [`docs/component-architecture.md`](docs/component-architecture.md).
+The service content architecture is documented in [`docs/service-architecture.md`](docs/service-architecture.md).
 
 ## Structure
 

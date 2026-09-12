@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { themeScript } from "@/lib/theme";
-import { bodyFont, displayFont } from "./fonts";
+import { brandFont, technicalFont } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable}`}
+      className={`${brandFont.variable} ${technicalFont.variable}`}
       suppressHydrationWarning
     >
       <body>

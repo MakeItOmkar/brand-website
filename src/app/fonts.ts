@@ -1,13 +1,13 @@
-import { DM_Sans, Manrope } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
-export const displayFont = Manrope({
+export const brandFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-plus-jakarta",
 });
 
-export const bodyFont = DM_Sans({
+export const technicalFont = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-dm-sans",
+  variable: "--font-geist-mono",
 });
