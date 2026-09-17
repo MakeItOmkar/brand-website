@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
   X,
+  Home,
 } from "lucide-react";
 
 import { Logo } from "@/components/brand";
@@ -21,7 +22,7 @@ import { services } from "@/content/services";
 
 import styles from "./page.module.css";
 
-const navigation = ["Services", "Work", "About", "Process", "Contact"];
+const navigation = ["Home", "Services", "Work", "About", "Process", "Contact"];
 
 const advantages = [
   { icon: Network, title: "One coordinated team", copy: "Strategy, craft, engineering, and growth move together from day one." },
