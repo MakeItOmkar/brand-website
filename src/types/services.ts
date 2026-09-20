@@ -4,11 +4,11 @@ export type ServiceId =
   | "design-branding"
   | "website-development"
   | "qa-testing"
-  | "cloud-deployment"
-  | "ai-services"
+  | "cloud-operations"
+  | "ai-solutions"
   | "maintenance-support"
-  | "digital-marketing"
-  | "consulting";
+  | "digital-growth"
+  | "technology-consulting";
 
 export interface ServiceItem {
   id: string;
@@ -27,6 +27,8 @@ export interface ServiceCategory {
   id: ServiceId;
   title: string;
   shortDescription: string;
+  /** Long-form narrative rendered on /services/[slug]. */
+  overview: string;
   icon: LucideIcon;
   featured: boolean;
   items: readonly ServiceItem[];

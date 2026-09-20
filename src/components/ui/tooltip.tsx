@@ -20,7 +20,7 @@ export function Tooltip({ children, className, content }: TooltipProps) {
       <span
         id={tooltipId}
         role="tooltip"
-        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-max max-w-56 -translate-x-1/2 rounded-sm bg-foreground px-2.5 py-1.5 text-xs leading-snug text-background opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-max max-w-56 -translate-x-1/2 rounded-lg bg-[#131316] px-2.5 py-1.5 text-xs leading-snug text-foreground border border-[#494454] opacity-0 shadow-lg backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
       >
         {content}
       </span>

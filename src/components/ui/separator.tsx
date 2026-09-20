@@ -10,7 +10,7 @@ export function Separator({ className, orientation = "horizontal", ...props }: S
   return (
     <hr
       className={cn(
-        "shrink-0 border-0 bg-border",
+        "shrink-0 border-0 bg-[#494454]",
         orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
         className,
       )}

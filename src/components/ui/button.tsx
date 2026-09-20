@@ -6,10 +6,14 @@ type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-  secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/90",
-  outline: "border border-border bg-card text-card-foreground hover:bg-muted",
-  ghost: "text-foreground hover:bg-muted",
+  primary:
+    "bg-gradient-to-br from-[#d0bcff] to-[#adc6ff] text-[#3c0091] hover:shadow-[0_12px_30px_rgba(208,188,255,0.35)]",
+  secondary:
+    "bg-transparent border border-white/[0.1] text-foreground backdrop-blur-sm hover:border-[rgba(208,188,255,0.4)] hover:shadow-[0_0_20px_rgba(208,188,255,0.15)]",
+  outline:
+    "border border-[#494454] bg-transparent text-foreground hover:bg-white/[0.03]",
+  ghost:
+    "text-foreground hover:bg-white/[0.05]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -38,7 +42,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "type-button motion-button inline-flex items-center justify-center gap-2 rounded-md disabled:pointer-events-none disabled:opacity-50",
+        "type-button motion-button inline-flex items-center justify-center gap-2 rounded-[0.75rem] disabled:pointer-events-none disabled:opacity-50",
         variantClasses[variant],
         sizeClasses[size],
         className,

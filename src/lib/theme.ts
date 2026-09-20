@@ -1,24 +1,16 @@
 export const themeStorageKey = "makeit4u-theme";
 
-export const themes = ["light", "dark", "system"] as const;
+export const themes = ["dark"] as const;
 
 export type Theme = (typeof themes)[number];
-export type ResolvedTheme = Exclude<Theme, "system">;
+export type ResolvedTheme = Theme;
 
 export const themeScript = `
 (() => {
   try {
-    const key = "${themeStorageKey}";
-    const stored = localStorage.getItem(key);
-    const setting = stored === "light" || stored === "dark" || stored === "system"
-      ? stored
-      : "system";
-    const resolved = setting === "system"
-      ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-      : setting;
     const root = document.documentElement;
-    root.classList.toggle("dark", resolved === "dark");
-    root.dataset.theme = resolved;
-    root.style.colorScheme = resolved;
+    root.classList.add("dark");
+    root.dataset.theme = "dark";
+    root.style.colorScheme = "dark";
   } catch (_) {}
 })();`;

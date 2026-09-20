@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import type { ServiceCategory, ServiceId } from "@/types/services";
+import type { ServiceCategory } from "@/types/services";
 
 /**
  * UI-independent capability catalog. Future CMS/API adapters can satisfy the
@@ -19,121 +19,160 @@ export const services = [
   {
     id: "design-branding",
     title: "Design & Branding",
-    shortDescription: "Clear, distinctive identities and digital experiences built for recognition and trust.",
+    shortDescription:
+      "Strategic brand identity systems, user interface design, and intuitive user experiences that captivate and convert.",
+    overview:
+      "Great products start with a precise identity. We build complete brand systems — logo, voice, color, and motion — and translate them into interface design that feels inevitable. From first wireframe to a fully documented design system, every artifact is crafted to convert attention into affinity.",
     icon: Palette,
     featured: true,
     items: [
-      { id: "brand-strategy", title: "Brand strategy" },
-      { id: "visual-identity", title: "Visual identity systems" },
-      { id: "ux-ui-design", title: "UX and UI design" },
-      { id: "design-systems", title: "Design systems" },
+      { id: "ui-ux-design", title: "UI/UX Interface Design" },
+      { id: "brand-identity", title: "Brand Identity Systems" },
+      { id: "prototyping", title: "Interactive Prototyping" },
+      { id: "design-systems", title: "Design Systems" },
     ],
-    cta: { label: "Explore design services", href: "/services/design-branding" },
+    cta: { label: "Explore Design", href: "/services/design-branding" },
     metadata: { disciplines: ["Strategy", "Identity", "Product design"] },
   },
   {
     id: "website-development",
-    title: "Website Development",
-    shortDescription: "Fast, scalable websites and applications engineered around your business goals.",
+    title: "Web Development",
+    shortDescription:
+      "Robust, scalable, and high-performance web applications built with modern frameworks and robust backend architectures.",
+    overview:
+      "We engineer web platforms that stay fast under real-world load. Our teams pair modern front-end architecture with resilient back-end systems, headless CMS integrations, and well-versioned APIs — delivered with the observability and documentation your future team will thank us for.",
     icon: Code2,
     featured: true,
     items: [
-      { id: "marketing-websites", title: "Marketing websites" },
-      { id: "web-applications", title: "Web applications" },
-      { id: "ecommerce", title: "E-commerce experiences" },
-      { id: "integrations", title: "Platform and API integrations" },
+      { id: "front-end", title: "Front-end Architecture" },
+      { id: "back-end", title: "Robust Back-end Systems" },
+      { id: "headless-cms", title: "Headless CMS Integration" },
+      { id: "api-dev", title: "API Development" },
     ],
-    cta: { label: "Explore development services", href: "/services/website-development" },
+    cta: { label: "View Engineering", href: "/services/website-development" },
     metadata: { outcomes: ["Performance", "Scalability", "Accessibility"] },
   },
   {
     id: "qa-testing",
     title: "QA & Testing",
-    shortDescription: "Practical quality assurance that protects the experience before it reaches your customers.",
+    shortDescription:
+      "Comprehensive testing protocols ensuring flawless execution, superior performance, and ironclad security across all platforms.",
+    overview:
+      "Confidence is a feature. We build automated testing suites that guard every release, run performance and load audits against production-shaped traffic, and probe for the vulnerabilities you can't afford to discover in the wild.",
     icon: ShieldCheck,
     featured: false,
     items: [
-      { id: "manual-testing", title: "Manual and exploratory testing" },
-      { id: "test-automation", title: "Test automation" },
-      { id: "performance-testing", title: "Performance testing" },
-      { id: "accessibility-audits", title: "Accessibility audits" },
+      { id: "automated-testing", title: "Automated Testing Suites" },
+      { id: "performance-audits", title: "Performance & Load Audits" },
+      { id: "security-checks", title: "Security Vulnerability Checks" },
+      { id: "uat", title: "User Acceptance Testing" },
     ],
+    cta: { label: "Learn More", href: "/services/qa-testing" },
     metadata: { focus: ["Reliability", "Regression prevention", "User confidence"] },
   },
   {
-    id: "cloud-deployment",
-    title: "Cloud & Deployment",
-    shortDescription: "Reliable infrastructure, secure releases, and cloud operations that support growth.",
+    id: "cloud-operations",
+    title: "Cloud Operations",
+    shortDescription:
+      "Scalable cloud infrastructure design, seamless migration, and continuous deployment pipelines for uninterrupted business operations.",
+    overview:
+      "Infrastructure should be boring — in the best way. We design cloud architecture on AWS and GCP that scales predictably, codify it as reviewable infrastructure-as-code, and wire up CI/CD pipelines so shipping becomes a non-event.",
     icon: CloudCog,
     featured: false,
     items: [
-      { id: "cloud-architecture", title: "Cloud architecture" },
-      { id: "ci-cd", title: "CI/CD pipelines" },
-      { id: "infrastructure-as-code", title: "Infrastructure as code" },
-      { id: "monitoring", title: "Monitoring and observability" },
+      { id: "cloud-infra", title: "AWS/GCP Infrastructure" },
+      { id: "cicd-pipelines", title: "Continuous CI/CD Pipelines" },
+      { id: "serverless", title: "Serverless Architecture" },
+      { id: "iac", title: "Infrastructure as Code" },
     ],
+    cta: { label: "Discover Cloud", href: "/services/cloud-operations" },
     metadata: { focus: ["Security", "Resilience", "Release confidence"] },
   },
   {
-    id: "ai-services",
-    title: "AI Services",
-    shortDescription: "Useful AI capabilities designed around real workflows, not technology for its own sake.",
+    id: "ai-solutions",
+    title: "AI Solutions",
+    shortDescription:
+      "Integrating state-of-the-art artificial intelligence and machine learning models to automate processes and generate insights.",
+    overview:
+      "We move AI from demo to production. Whether it's grounding LLMs in your proprietary data, orchestrating custom AI workflows, or shipping predictive analytics into daily operations, we focus on measurable value — adoption, efficiency, and outcomes you can audit.",
     icon: Bot,
     featured: true,
     items: [
-      { id: "ai-strategy", title: "AI opportunity strategy" },
-      { id: "intelligent-automation", title: "Intelligent automation" },
-      { id: "ai-integrations", title: "AI product integrations" },
-      { id: "knowledge-systems", title: "Knowledge and assistant systems" },
+      { id: "llm-integration", title: "LLM Integration" },
+      { id: "predictive-analytics", title: "Predictive Analytics" },
+      { id: "ai-workflows", title: "Custom AI Workflows" },
+      { id: "nlp", title: "Natural Language Processing" },
     ],
-    cta: { label: "Explore AI services", href: "/services/ai-services" },
+    cta: { label: "Explore AI", href: "/services/ai-solutions" },
     metadata: { focus: ["Adoption", "Efficiency", "Measurable value"] },
   },
   {
     id: "maintenance-support",
     title: "Maintenance & Support",
-    shortDescription: "An accountable team that keeps your digital products secure, current, and improving.",
+    shortDescription:
+      "Ongoing technical support, proactive maintenance, and iterative enhancements to keep your digital assets performing optimally.",
+    overview:
+      "Launch is the starting line. Our maintenance programs pair 24/7 monitoring with proactive security patching, version upgrades, and performance tuning — so your product keeps earning trust long after release day.",
     icon: HeartHandshake,
     featured: false,
     items: [
-      { id: "ongoing-maintenance", title: "Ongoing maintenance" },
-      { id: "security-updates", title: "Security and platform updates" },
-      { id: "issue-resolution", title: "Issue resolution" },
-      { id: "continuous-improvement", title: "Continuous improvement" },
+      { id: "monitoring", title: "24/7 Monitoring" },
+      { id: "version-upgrades", title: "Version Upgrades" },
+      { id: "security-patching", title: "Security Patching" },
+      { id: "performance-tuning", title: "Performance Tuning" },
     ],
+    cta: { label: "Learn More", href: "/services/maintenance-support" },
     metadata: { focus: ["Continuity", "Responsiveness", "Risk reduction"] },
   },
   {
-    id: "digital-marketing",
-    title: "Digital Marketing",
-    shortDescription: "Focused marketing that connects positioning, channels, and measurable growth.",
+    id: "digital-growth",
+    title: "Digital Growth",
+    shortDescription:
+      "Data-driven strategies, conversion rate optimization, and digital marketing to accelerate user acquisition and revenue.",
+    overview:
+      "Growth is an engineering discipline. We instrument your funnel end-to-end, run disciplined SEO and conversion experiments, and turn analytics into decisions — compounding visibility and revenue instead of chasing vanity metrics.",
     icon: ChartNoAxesCombined,
     featured: false,
     items: [
-      { id: "growth-strategy", title: "Growth strategy" },
-      { id: "seo-content", title: "SEO and content" },
-      { id: "campaigns", title: "Campaign planning and execution" },
-      { id: "analytics", title: "Analytics and optimization" },
+      { id: "seo-strategy", title: "SEO Strategy" },
+      { id: "conversion-optimization", title: "Conversion Optimization" },
+      { id: "data-analytics", title: "Data Analytics" },
+      { id: "growth-hacking", title: "Growth Hacking" },
     ],
+    cta: { label: "Explore Growth", href: "/services/digital-growth" },
     metadata: { focus: ["Visibility", "Conversion", "Measurement"] },
   },
   {
-    id: "consulting",
-    title: "Consulting",
-    shortDescription: "Senior guidance to turn complex digital decisions into a clear, practical path forward.",
+    id: "technology-consulting",
+    title: "Technology Consulting",
+    shortDescription:
+      "Expert guidance on technology stack selection, digital transformation strategies, and enterprise architecture planning.",
+    overview:
+      "The most expensive mistakes are architectural. We bring senior perspective to stack selection, architecture reviews, and transformation roadmaps — giving your team a clear, prioritized path from where you are to where you need to be.",
     icon: Compass,
     featured: false,
     items: [
-      { id: "digital-strategy", title: "Digital strategy" },
-      { id: "technology-roadmaps", title: "Technology roadmaps" },
-      { id: "team-process", title: "Team and process advisory" },
-      { id: "delivery-planning", title: "Delivery planning" },
+      { id: "digital-transformation", title: "Digital Transformation" },
+      { id: "architecture-review", title: "Architecture Review" },
+      { id: "tech-stack", title: "Tech Stack Selection" },
+      { id: "it-strategy", title: "IT Strategy" },
     ],
-    cta: { label: "Talk to a consultant", href: "/contact" },
+    cta: { label: "Consult Experts", href: "/services/technology-consulting" },
     metadata: { focus: ["Clarity", "Prioritization", "Execution"] },
   },
 ] as const satisfies readonly ServiceCategory[];
 
-export function getServiceById(id: ServiceId) {
+export function getServiceById(id: string) {
   return services.find((service) => service.id === id);
+}
+
+/** Focus/discipline labels for a service, used for chips and social cards. */
+export function getServiceFocus(service: ServiceCategory): readonly string[] {
+  const meta = service.metadata;
+  if (!meta) return [];
+  const value =
+    ("focus" in meta && meta.focus) ||
+    ("disciplines" in meta && meta.disciplines) ||
+    ("outcomes" in meta && meta.outcomes);
+  return Array.isArray(value) ? (value as readonly string[]) : [];
 }

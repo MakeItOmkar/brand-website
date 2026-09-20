@@ -1,35 +1,44 @@
 # MakeIT4u brand website
 
-Production-ready foundation for the MakeIT4u agency site. Page implementation is intentionally deferred.
-
-The visual principles for future components are documented in [`docs/design-direction.md`](docs/design-direction.md).
-The semantic color roles are documented in [`docs/color-system.md`](docs/color-system.md).
-The typography system is documented in [`docs/typography-system.md`](docs/typography-system.md).
-The spacing and layout system is documented in [`docs/layout-system.md`](docs/layout-system.md).
-The theme system is documented in [`docs/theme-system.md`](docs/theme-system.md).
-The base component rules are documented in [`docs/ui-primitives.md`](docs/ui-primitives.md).
-The motion system is documented in [`docs/motion-system.md`](docs/motion-system.md).
-The iconography system is documented in [`docs/iconography-system.md`](docs/iconography-system.md).
-The component architecture is documented in [`docs/component-architecture.md`](docs/component-architecture.md).
-The service content architecture is documented in [`docs/service-architecture.md`](docs/service-architecture.md).
+Production-ready marketing site for the MakeIT4u agency, built with Next.js App Router, TypeScript, and Tailwind CSS 4 in a synthetic neo-noir visual language.
 
 ## Structure
 
-- `src/app` — Next.js application shell and global styles
+- `src/app` — routes (home, services, work, about, process, contact, legal), plus `loading.tsx`, `error.tsx`, `not-found.tsx`, `sitemap.ts`, `robots.ts`
+- `src/app/services/[slug]` — dynamic service detail pages
+- `src/app/work/[slug]` — dynamic project case-study pages
+- `src/app/legal/[slug]` — dynamic privacy / terms pages
 - `src/components/ui` — small, reusable, accessible UI primitives
-- `src/components/layout` — future shared site layout components
+- `src/components/layout` — shared site header/footer and layout primitives
+- `src/components/sections` — composed page sections (e.g. filterable project gallery)
+- `src/components/forms` — client-side form components
+- `src/content` — typed, UI-independent content data (services, projects, navigation, etc.)
+- `src/types` — shared domain and integration contracts
 - `src/config` — site-wide configuration and metadata
 - `src/lib` — framework-agnostic utilities
 - `src/services` — future CMS/API adapters
-- `src/types` — shared domain and integration contracts
+- `docs` — design system documentation (color, typography, layout, motion, components)
 
 ## Commands
 
 ```bash
 npm install
-npm run dev
-npm run typecheck
-npm run build
+npm run dev        # local development
+npm run lint       # ESLint
+npm run typecheck  # TypeScript
+npm run build      # production build
+npm start          # serve the production build
 ```
 
-Global styles contain the design-token layer, dark-mode token overrides, focus treatment, and reduced-motion support. Tailwind utility classes consume the semantic color and radius tokens.
+## Environment variables
+
+Copy `.env.example` to `.env.local` and adjust as needed:
+
+- `NEXT_PUBLIC_SITE_URL` — public base URL used for canonical URLs, Open Graph metadata, sitemap, and robots.
+
+## Architecture notes
+
+- Pages are React Server Components by default; only the contact form and project gallery filter are client components.
+- All page content (services, projects, team, navigation, FAQs, legal copy) lives in typed files under `src/content`, ready to be swapped for a CMS/API adapter via the `ContentRepository` contract in `src/types/cms.ts`.
+- The visual design system (semantic color tokens, typography scale, motion utilities) is documented in `docs/` and implemented in `src/app/globals.css`.
+- Social preview (OG/Twitter) images are generated at build time via `next/og`: one branded card per route, rendered from the shared helper in `src/lib/og.tsx` using the OFL-licensed brand fonts in `src/fonts`.

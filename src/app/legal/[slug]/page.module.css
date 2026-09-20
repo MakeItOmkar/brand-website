@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════
+   Synthetic Neo-Noir — Legal Document Page
+   ═══════════════════════════════════════════════════════════ */
+
+.page {
+  background: #050505;
+  color: #e4e1e6;
+  padding: 140px 20px 96px;
+}
+
+.inner {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.updated {
+  font-family: var(--font-technical);
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(203, 195, 215, 0.6);
+  margin: 0 0 32px;
+}
+
+.description {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #cbc3d7;
+  margin: 0 0 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.paragraph {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #cbc3d7;
+  margin: 0 0 12px;
+}
+
+.contactNote {
+  font-size: 0.9375rem;
+  color: #cbc3d7;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contactLink {
+  color: #d0bcff;
+  text-decoration: none;
+}
+
+.contactLink:hover {
+  text-decoration: underline;
+}

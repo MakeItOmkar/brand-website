@@ -1,0 +1,330 @@
+/* ═══════════════════════════════════════════════════════════
+   Synthetic Neo-Noir — Services Page (2-column card layout)
+   ═══════════════════════════════════════════════════════════ */
+
+.page {
+  overflow-x: hidden;
+  background: #050505;
+  color: #e4e1e6;
+  position: relative;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  padding: 180px 0 80px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.heroDecorLine {
+  position: absolute;
+  top: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(139, 92, 246, 0.5),
+    transparent
+  );
+}
+
+.heroGlow {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.05) 0%,
+    rgba(5, 5, 5, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .heroInner {
+    padding: 0 64px;
+  }
+}
+
+.heroTitle {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #e4e1e6;
+  margin: 32px 0 24px;
+  max-width: 768px;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .heroTitle {
+    font-size: 72px;
+    line-height: 80px;
+    letter-spacing: -0.04em;
+  }
+}
+
+.heroTitle span {
+  background: linear-gradient(to right, #8b5cf6, #3b82f6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.heroLead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0em;
+  font-weight: 500;
+  color: #cbc3d7;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ── Services Section ── */
+.servicesSection {
+  padding: 0 20px 80px;
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .servicesSection {
+    padding: 0 64px 80px;
+  }
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Service Card ── */
+.serviceCard {
+  position: relative;
+  background: rgba(19, 19, 22, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 32px;
+  overflow: hidden;
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.serviceCard:hover {
+  transform: translateY(-8px);
+  background: rgba(19, 19, 22, 0.6);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.cardAccentTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 128px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.cardAccentLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 128px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.cardLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (min-width: 768px) {
+  .cardLayout {
+    flex-direction: row;
+    gap: 32px;
+  }
+}
+
+.iconBox {
+  width: 64px;
+  height: 64px;
+  border-radius: 0.75rem;
+  background: rgba(53, 52, 56, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.1),
+    rgba(59, 130, 246, 0.1)
+  );
+}
+
+.serviceCard:hover .iconBox {
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.iconBoxIcon {
+  color: #cbc3d7;
+  transition: color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.serviceCard:hover .iconBoxIcon {
+  color: #8b5cf6;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #e4e1e6;
+  margin: 0;
+}
+
+.cardNumber {
+  font-family: var(--font-technical);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: rgba(203, 195, 215, 0.5);
+  transition: color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.serviceCard:hover .cardNumber {
+  color: rgba(139, 92, 246, 0.8);
+}
+
+.cardDesc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0em;
+  font-weight: 500;
+  color: #cbc3d7;
+  margin: 0 0 24px;
+}
+
+.cardItems {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .cardItems {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+  }
+}
+
+.cardItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #cbc3d7;
+}
+
+.cardCheck {
+  color: #8b5cf6;
+  font-size: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.cardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-technical);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #e4e1e6;
+  text-decoration: none;
+  border: 1px solid rgba(73, 68, 84, 0.6);
+  border-radius: 9999px;
+  padding: 12px 24px;
+  width: fit-content;
+  margin-top: auto;
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardCta:hover {
+  border-color: #8b5cf6;
+  color: #8b5cf6;
+}
+
+.cardCtaArrow {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardCta:hover .cardCtaArrow {
+  transform: translateX(4px);
+}
+

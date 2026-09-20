@@ -1,0 +1,249 @@
+/* ═══════════════════════════════════════════════════════════
+   Synthetic Neo-Noir — Project Detail Page
+   ═══════════════════════════════════════════════════════════ */
+
+.page {
+  overflow-x: hidden;
+  background: #050505;
+  color: #e4e1e6;
+  position: relative;
+}
+
+.article {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 120px 20px 0;
+}
+
+@media (min-width: 768px) {
+  .article {
+    padding: 120px 64px 0;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-technical);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #cbc3d7;
+  text-decoration: none;
+  margin-bottom: 32px;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.backLink:hover {
+  color: #d0bcff;
+}
+
+/* ── Header ── */
+.header {
+  margin-bottom: 40px;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #1f1f22;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: var(--font-technical);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #d0bcff;
+}
+
+.year {
+  font-family: var(--font-technical);
+  font-size: 0.875rem;
+  color: #cbc3d7;
+  margin-left: 8px;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #cbc3d7;
+  max-width: 720px;
+  margin: 0;
+}
+
+/* ── Hero Image ── */
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1b1b1e;
+  margin-bottom: 48px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* ── Content ── */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  padding-bottom: 96px;
+}
+
+@media (min-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.overview {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #cbc3d7;
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* ── Aside ── */
+.techList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.techItem {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(208, 188, 255, 0.25);
+  background: rgba(208, 188, 255, 0.06);
+  font-family: var(--font-technical);
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  color: #d0bcff;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #d0bcff 0%, #6d3bd7 100%);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 0.75rem;
+  font-family: var(--font-technical);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta:hover {
+  box-shadow: 0 0 20px rgba(109, 59, 215, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ── Related ── */
+.related {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 20px 96px;
+}
+
+@media (min-width: 768px) {
+  .related {
+    padding: 0 64px 96px;
+  }
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .relatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(24, 24, 27, 0.6);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.relatedCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(208, 188, 255, 0.3);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.12);
+}
+
+.relatedTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e4e1e6;
+}
+
+.relatedDesc {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #cbc3d7;
+}
+
+.relatedCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-technical);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #d0bcff;
+  margin-top: auto;
+}

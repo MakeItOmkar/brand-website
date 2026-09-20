@@ -6,7 +6,7 @@ export function TextLink({ className, ...props }: AnchorHTMLAttributes<HTMLAncho
   return (
     <a
       className={cn(
-        "font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary/80 hover:decoration-primary focus-visible:rounded-xs",
+        "font-semibold text-[#d0bcff] underline decoration-[#d0bcff]/30 underline-offset-4 transition-colors hover:text-[#e9ddff] hover:decoration-[#d0bcff]/60 focus-visible:rounded-xs",
         className,
       )}
       {...props}

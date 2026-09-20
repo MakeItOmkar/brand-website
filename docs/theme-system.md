@@ -1,16 +1,23 @@
 # MakeIT4u theme system
 
-The theme system has three settings: `light`, `dark`, and `system`. `system` is the default and follows the operating-system preference.
+The theme system uses a single dark neo-noir theme. There is no light mode toggle.
 
 ## How it works
 
-- A small script runs before React hydrates, applying the saved setting (or system preference) to the document. This prevents a light/dark flash during page load.
-- `ThemeProvider` maintains the selected setting, persists it in local storage, and listens for operating-system changes while `system` is selected.
-- The resolved theme is exposed as both the `.dark` class and `data-theme` attribute on the root HTML element for CSS and future integrations.
-- `ThemeToggle` cycles Light -> Dark -> System and has an accessible label that reports the current setting. It is intentionally not rendered by a site layout yet.
+- A small script runs before React hydrates, applying the dark class to the document. This prevents flash during page load.
+- `ThemeProvider` maintains the dark mode state and ensures the `.dark` class and `data-theme` attribute are always set on the root HTML element.
+- The resolved theme is exposed as both the `.dark` class and `data-theme` attribute on the root HTML element for CSS and integrations.
+- `ThemeToggle` displays the current theme as "Dark" (read-only).
 
 ## Component guidance
 
-Always use semantic color roles from `src/app/globals.css`, including Tailwind utilities such as `bg-card`, `text-foreground`, `border-border`, and `bg-primary`. Do not add component-specific light/dark hex values or `dark:` color replacements; the tokens automatically resolve for the active theme.
+Always use semantic color roles from `src/app/globals.css`, including Tailwind utilities such as `bg-card`, `text-foreground`, `border-border`, and `bg-primary`. Do not add component-specific hex values; the tokens automatically resolve for the dark theme.
 
-To add a second theme control later, use `useTheme()` from `src/components/theme/theme-provider.tsx`. It exposes `theme`, `resolvedTheme`, and `setTheme()`.
+Key tokens:
+- `--primary: #d0bcff` — Soft purple for main CTAs and interactive states
+- `--secondary: #adc6ff` — Periwinkle blue for supporting actions
+- `--accent-gradient: linear-gradient(135deg, #d0bcff, #adc6ff)` — Electric Pulse gradient
+- `--glass-bg: rgba(19, 19, 22, 0.6)` — Glassmorphism background
+- `--glass-border: rgba(255, 255, 255, 0.1)` — Glass edge border
+- `--glass-blur: 16px` — Backdrop blur amount
+- `--border: #494454` — Default border color (outline-variant)

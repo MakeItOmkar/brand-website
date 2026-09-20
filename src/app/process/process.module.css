@@ -1,0 +1,308 @@
+/* ═══════════════════════════════════════════════════════════
+   Synthetic Neo-Noir — Process Page (HTML reference match)
+   ═══════════════════════════════════════════════════════════ */
+
+.page {
+  overflow-x: hidden;
+  background: #050505;
+  color: #e4e1e6;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Hero ── */
+.hero {
+  margin-bottom: 80px;
+  text-align: center;
+}
+
+.heroTitle {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #d0bcff;
+  margin: 0 0 12px;
+}
+
+@media (min-width: 768px) {
+  .heroTitle {
+    font-size: 72px;
+    line-height: 80px;
+    letter-spacing: -0.04em;
+  }
+}
+
+.heroLead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0em;
+  font-weight: 500;
+  color: #cbc3d7;
+  max-width: 672px;
+  margin: 0 auto;
+}
+
+/* ── Timeline ── */
+.timelineSection {
+  position: relative;
+}
+
+/* Center line — desktop only */
+.timelineLine {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: #27272a;
+}
+
+@media (min-width: 768px) {
+  .timelineLine {
+    display: block;
+  }
+}
+
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Row — alternating layout */
+.timelineRow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .timelineRow {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .timelineRowReverse {
+    flex-direction: row-reverse;
+  }
+}
+
+/* ── Card column (5/12 width on desktop) ── */
+.cardCol {
+  width: 100%;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .cardCol {
+    width: 41.666667%;
+    margin-bottom: 0;
+  }
+}
+
+/* Card on the left — text aligns toward center line */
+.cardColLeft {
+  padding-right: 0;
+}
+
+@media (min-width: 768px) {
+  .cardColLeft {
+    text-align: right;
+    padding-right: 24px;
+    align-items: flex-end;
+  }
+}
+
+/* Card on the right — text aligns toward center line */
+.cardColRight {
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  .cardColRight {
+    text-align: left;
+    padding-left: 24px;
+    align-items: flex-start;
+  }
+}
+
+/* ── Glass panel card ── */
+.card {
+  background: rgba(24, 24, 27, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-left-color: rgba(255, 255, 255, 0.15);
+  border-radius: 0.75rem;
+  padding: 24px;
+  width: 100%;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  transform: translateY(-4px);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cardColLeft .cardHeader {
+  justify-content: flex-start;
+}
+
+@media (min-width: 768px) {
+  .cardColLeft .cardHeader {
+    justify-content: flex-end;
+  }
+}
+
+.cardNumber {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #d0bcff;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #e4e1e6;
+  margin: 0;
+}
+
+.cardDesc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0em;
+  font-weight: 500;
+  color: #cbc3d7;
+  margin: 0;
+}
+
+/* ── Timeline node ── */
+.node {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #d0bcff;
+  background: #131316;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .node {
+    left: 50%;
+  }
+}
+
+/* Active node — gradient with glow + ping ring */
+.nodeActive {
+  background: linear-gradient(135deg, #d0bcff 0%, #8b5cf6 100%);
+  border: none;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+}
+
+.nodePing {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(208, 188, 255, 0.2);
+  animation: node-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes node-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ── Meta labels column ── */
+.metaCol {
+  width: 100%;
+  padding-left: 48px;
+  display: flex;
+  justify-content: flex-start;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .metaCol {
+    width: 41.666667%;
+    padding-left: 24px;
+    justify-content: flex-start;
+  }
+}
+
+/* Meta on the right side (odd rows) — content toward center line */
+.metaColRight {
+  justify-content: flex-start;
+}
+
+/* Meta on the left side (even rows) */
+.metaColLeft {
+  padding-left: 48px;
+}
+
+@media (min-width: 768px) {
+  .metaColLeft {
+    padding-left: 0;
+    padding-right: 24px;
+    justify-content: flex-end;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-technical);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: #cbc3d7;
+}
+
+.metaIcon {
+  color: #d0bcff;
+}
+
+.metaArrow {
+  color: #958ea0;
+}
+

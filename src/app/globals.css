@@ -58,49 +58,55 @@
 }
 
 :root {
-  /* Core surfaces */
-  --background: #fbfcfe;
-  --foreground: #172033;
-  --card: #ffffff;
-  --card-foreground: #172033;
-  --popover: #ffffff;
-  --popover-foreground: #172033;
-  --surface: #f3f6fa;
-  --surface-strong: #e9eef5;
-  --muted: #edf1f6;
-  --muted-foreground: #5c6980;
-  --border: #d8e0eb;
-  --input: #d8e0eb;
+  /* ── Synthetic Neo-Noir: Core surfaces ── */
+  --background: #050505;
+  --foreground: #e4e1e6;
 
-  /* Brand and interactive roles */
-  --primary: #165dca;
-  --primary-foreground: #ffffff;
-  --secondary: #243a62;
-  --secondary-foreground: #ffffff;
-  --accent: #0b9b8a;
-  --accent-foreground: #ffffff;
-  --ring: #3e7de0;
+  /* Glassmorphism card / popover */
+  --card: rgba(19, 19, 22, 0.85);
+  --card-foreground: #e4e1e6;
+  --popover: rgba(19, 19, 22, 0.92);
+  --popover-foreground: #e4e1e6;
 
-  /* Status roles */
-  --success: #087a55;
-  --success-foreground: #ffffff;
-  --warning: #a85709;
-  --warning-foreground: #ffffff;
-  --error: #c53242;
-  --error-foreground: #ffffff;
-  --info: #2563c4;
-  --info-foreground: #ffffff;
+  /* Surface tokens — Material Design 3 inspired */
+  --surface: #131316;
+  --surface-strong: #1b1b1e;
+  --muted: #1f1f22;
+  --muted-foreground: #cbc3d7;
 
-  /* Layout: containers and responsive whitespace */
+  /* Borders — outline-variant from spec */
+  --border: #494454;
+  --input: #494454;
+
+  /* ── Brand & interactive roles ── */
+  --primary: #d0bcff;
+  --primary-foreground: #3c0091;
+  --secondary: #adc6ff;
+  --secondary-foreground: #002e6a;
+  --accent: #d0bcff;
+  --accent-foreground: #3c0091;
+  --ring: #d0bcff;
+
+  /* ── Status roles ── */
+  --success: #d0bcff;
+  --success-foreground: #3c0091;
+  --warning: #f59e0b;
+  --warning-foreground: #000000;
+  --error: #ffb4ab;
+  --error-foreground: #690005;
+  --info: #adc6ff;
+  --info-foreground: #002e6a;
+
+  /* ── Layout: containers & responsive whitespace ── */
   --container-narrow: 42rem;
-  --container-content: 70rem;
+  --container-content: 64rem;
   --container-wide: 80rem;
-  --page-gutter: clamp(1.25rem, 3vw, 2.5rem);
-  --section-space-compact: clamp(3.5rem, 6vw, 5.5rem);
-  --section-space: clamp(4.5rem, 9vw, 8rem);
-  --section-space-generous: clamp(6rem, 12vw, 10rem);
+  --page-gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-space-compact: clamp(3rem, 6vw, 5rem);
+  --section-space: clamp(4rem, 8vw, 6rem);
+  --section-space-generous: clamp(5rem, 10vw, 8rem);
 
-  /* Layout: component rhythm and grid gaps */
+  /* ── Layout: component rhythm & grid gaps (8px base unit) ── */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -111,64 +117,40 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --grid-gap-tight: var(--space-4);
-  --grid-gap: clamp(1.25rem, 2vw, 1.75rem);
-  --grid-gap-relaxed: clamp(1.75rem, 3vw, 2.5rem);
+  --grid-gap: 1.5rem;
+  --grid-gap-relaxed: 2rem;
 
-  --font-heading: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
-  --font-body: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
-  --font-technical: var(--font-geist-mono), "Courier New", monospace;
+  /* ── Typography ── */
+  --font-heading: var(--font-plus-jakarta), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+  --font-body: var(--font-plus-jakarta), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+  --font-technical: var(--font-geist), var(--font-geist-mono), "Geist", "Courier New", monospace;
+
+  /* ── Shapes — Soft-Tech ── */
   --radius-xs: 0.25rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
-  --shadow-sm: 0 1px 2px rgb(23 32 51 / 0.05);
-  --shadow-md: 0 12px 28px rgb(23 32 51 / 0.08);
-  --shadow-lg: 0 24px 48px rgb(23 32 51 / 0.12);
+
+  /* ── Elevation — Tonal Luminosity (not traditional shadows) ── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+
+  /* ── Glassmorphism presets ── */
+  --glass-bg: rgba(19, 19, 22, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 16px;
+
+  /* ── Accent gradient — Electric Pulse ── */
+  --accent-gradient: linear-gradient(135deg, #d0bcff, #adc6ff);
+
+  /* ── Motion ── */
   --duration-fast: 160ms;
   --duration-normal: 240ms;
   --duration-slow: 420ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dark {
-  /* Core surfaces */
-  --background: #0e1524;
-  --foreground: #edf3ff;
-  --card: #151f31;
-  --card-foreground: #edf3ff;
-  --popover: #19253a;
-  --popover-foreground: #edf3ff;
-  --surface: #121c2d;
-  --surface-strong: #1c2a40;
-  --muted: #223149;
-  --muted-foreground: #a9b8cc;
-  --border: #31425c;
-  --input: #31425c;
-
-  /* Brand and interactive roles */
-  --primary: #73a9ff;
-  --primary-foreground: #07172f;
-  --secondary: #b7c8e6;
-  --secondary-foreground: #13233d;
-  --accent: #4fd2bb;
-  --accent-foreground: #06251f;
-  --ring: #91bdff;
-
-  /* Status roles */
-  --success: #47c795;
-  --success-foreground: #06251b;
-  --warning: #f2b45a;
-  --warning-foreground: #2d1900;
-  --error: #ff8593;
-  --error-foreground: #360713;
-  --info: #80b4ff;
-  --info-foreground: #071a37;
-
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
-  --shadow-md: 0 12px 28px rgb(0 0 0 / 0.24);
-  --shadow-lg: 0 24px 48px rgb(0 0 0 / 0.32);
 }
 
 * { border-color: var(--border); }
@@ -181,9 +163,24 @@ body {
   color: var(--foreground);
   font-family: var(--font-body);
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Semantic typography styles: use these in future components instead of ad-hoc values. */
+/* ── Noise texture overlay for tactile depth ── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ── Semantic typography ── */
 .type-display,
 .type-h1,
 .type-h2,
@@ -194,74 +191,125 @@ body {
   text-wrap: balance;
 }
 
+/* display-lg: 72px / 80px / -0.04em (40px mobile) */
 .type-display {
-  font-size: clamp(2.75rem, 6vw, 5.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 800;
 }
 
+/* headline-lg: 48px / 56px / -0.02em */
 .type-h1 {
-  font-size: clamp(2.25rem, 4.5vw, 4rem);
-  line-height: 1.1;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.25rem, 4.5vw, 3rem);
+  line-height: 1.17;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
+/* headline-md: 32px / 40px / -0.02em */
 .type-h2 {
-  font-size: clamp(1.875rem, 3.5vw, 3rem);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.75rem, 3.5vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 .type-h3 {
-  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 .type-h4 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
-.type-body-large {
   font-size: clamp(1.125rem, 1.5vw, 1.25rem);
-  line-height: 1.65;
-  letter-spacing: -0.01em;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-weight: 600;
 }
 
+/* body-lg: 18px / 28px / 0em */
+.type-body-large {
+  font-size: 1.125rem;
+  line-height: 1.56;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* body-md: 16px / 24px / 0em */
 .type-body {
   font-size: 1rem;
-  line-height: 1.6;
-  letter-spacing: -0.005em;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 
 .type-body-small {
   font-size: 0.875rem;
-  line-height: 1.55;
+  line-height: 1.5;
   letter-spacing: 0;
+  font-weight: 500;
 }
 
+/* label-md: Geist 14px / 20px / 0.05em */
 .type-caption {
+  font-family: var(--font-technical);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .type-navigation,
 .type-button,
 .type-label {
+  font-family: var(--font-technical);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-.type-navigation { letter-spacing: -0.01em; }
-.type-button { letter-spacing: -0.005em; }
-.type-label { letter-spacing: 0.01em; }
+.type-navigation { letter-spacing: 0.05em; }
+.type-button { letter-spacing: 0.05em; }
+.type-label { letter-spacing: 0.05em; }
 
-/* Motion is opt-in. Attach these classes only when motion adds useful hierarchy or feedback. */
+/* ── Accent gradient text utility ── */
+.text-accent-gradient {
+  background: var(--accent-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ── Glassmorphism utility ── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: rgba(19, 19, 22, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ── Glow utilities ── */
+.glow-primary {
+  box-shadow: 0 0 40px rgba(208, 188, 255, 0.15);
+}
+
+.glow-primary-strong {
+  box-shadow: 0 0 60px rgba(208, 188, 255, 0.25);
+}
+
+/* ── Motion — snappy yet smooth tech feel ── */
 @keyframes motion-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -275,6 +323,11 @@ body {
 @keyframes motion-scale-in {
   from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes motion-glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
 }
 
 .motion-fade-in {
@@ -294,19 +347,23 @@ body {
 }
 
 .motion-hover {
-  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+  transition: transform var(--duration-fast) var(--ease-emphasized),
+              box-shadow var(--duration-fast) var(--ease-emphasized);
 }
 
 .motion-hover:hover {
-  transform: translateY(-0.125rem);
+  transform: translateY(-4px);
 }
 
 .motion-button {
-  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--ease-emphasized),
+              color var(--duration-fast) var(--ease-emphasized),
+              box-shadow var(--duration-fast) var(--ease-emphasized),
+              transform var(--duration-fast) var(--ease-emphasized);
 }
 
 .motion-button:hover {
-  transform: translateY(-0.0625rem);
+  transform: translateY(-2px);
 }
 
 .motion-button:focus-visible,
@@ -315,11 +372,13 @@ body {
 }
 
 .motion-card {
-  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+  transition: border-color var(--duration-fast) var(--ease-emphasized),
+              box-shadow var(--duration-fast) var(--ease-emphasized),
+              transform var(--duration-fast) var(--ease-emphasized);
 }
 
 .motion-card:hover {
-  transform: translateY(-0.125rem);
+  transform: translateY(-4px);
 }
 
 .motion-stagger > * {
