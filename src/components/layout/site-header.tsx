@@ -9,6 +9,7 @@ import { Logo } from "@/components/brand/logo";
 import { Icon } from "@/components/ui/icon";
 import { headerCta, navItems } from "@/content/navigation";
 import { cn } from "@/lib/cn";
+import { Button } from "../ui";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -31,7 +32,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between px-5 md:px-16">
         <Logo />
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-8 md:flex"
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -73,21 +77,28 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                aria-current={
+                  isActive(pathname, item.href) ? "page" : undefined
+                }
                 className={cn(
                   "rounded-[0.5rem] p-2.5 transition-colors hover:bg-white/5",
-                  isActive(pathname, item.href) ? "text-primary" : "text-foreground",
+                  isActive(pathname, item.href)
+                    ? "text-primary"
+                    : "text-foreground",
                 )}
               >
                 {item.label}
               </Link>
             ))}
-            <Link
+            <Button
               href={headerCta.href}
-              className="mt-2 rounded-[0.5rem] bg-gradient-to-br from-[#d0bcff] to-[#adc6ff] p-2.5 text-center font-semibold text-[#3c0091]"
+              radius="sm"
+              size="sm"
+              variant="primary"
+              className="mt-2"
             >
               {headerCta.label}
-            </Link>
+            </Button>
           </nav>
         </details>
       </div>

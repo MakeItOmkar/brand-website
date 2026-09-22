@@ -6,9 +6,9 @@ import Image from "next/image";
 type LogoSize = "sm" | "md" | "lg";
 
 const sizeClasses: Record<LogoSize, string> = {
-  sm: "h-7 w-auto",
-  md: "h-9 w-auto",
-  lg: "h-11 w-auto",
+  sm: "h-5 w-auto",
+  md: "h-7 w-auto",
+  lg: "h-9 w-auto",
 };
 
 interface LogoProps {

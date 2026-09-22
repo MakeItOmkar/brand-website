@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Rocket } from "lucide-react";
 
-import { Container, Icon } from "@/components/ui";
+import { Button, Container, Icon } from "@/components/ui";
 import { capabilities } from "@/content/capabilities";
 
 import styles from "./page.module.css";
@@ -13,8 +13,18 @@ export const metadata: Metadata = {
 };
 
 const heroActions = [
-  { label: "Explore Our Work", href: "/work", variant: "primary" as const },
-  { label: "Our Process", href: "/process", variant: "secondary" as const },
+  {
+    label: "Explore Our Work",
+    href: "/work",
+    variant: "primary" as const,
+    radius: "full" as const,
+  },
+  {
+    label: "Our Process",
+    href: "/process",
+    variant: "secondary" as const,
+    radius: "full" as const,
+  },
 ];
 
 function ServiceIcon({ src }: { src: string }) {
@@ -52,13 +62,14 @@ export default function HomePage() {
           </p>
           <div className={styles.heroActions}>
             {heroActions.map((action) => (
-              <Link
+              <Button
                 key={action.href}
                 href={action.href}
-                className={action.variant === "primary" ? styles.primaryCta : styles.secondaryCta}
+                variant={action.variant === "primary" ? "primary" : "secondary"}
+                radius="full"
               >
                 {action.label}
-              </Link>
+              </Button>
             ))}
           </div>
         </Container>
