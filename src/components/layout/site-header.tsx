@@ -28,29 +28,36 @@ export function SiteHeader() {
   const closeMobileMenu = () => mobileMenuRef.current?.removeAttribute("open");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[rgba(19,19,22,0.7)] backdrop-blur-[16px]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(255, 255, 255, 0.05)] bg-[#131316] backdrop-blur-[16px]">
       <div className="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between px-5 md:px-16">
-        <Logo />
+        <Logo size="sm" />
 
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-8 md:flex"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(pathname, item.href) ? "page" : undefined}
-              className={cn(
-                "type-navigation rounded-sm transition-all duration-[var(--duration-normal)] hover:-translate-y-px hover:text-primary",
-                isActive(pathname, item.href)
-                  ? "border-b-2 border-primary pb-0.5 font-bold text-primary"
-                  : "text-muted-foreground",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const active = isActive(pathname, item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "font-['Geist'] text-sm leading-5 tracking-[0.7px]",
+                  "pb-1",
+                  "transition-all duration-[var(--duration-normal)]",
+                  "hover:-translate-y-px",
+                  active
+                    ? "border-b-2 border-[#D0BCFF] font-bold text-[#D0BCFF]"
+                    : "border-0 font-medium text-muted-foreground hover:border-b-2 hover:border-[#D0BCFF] hover:text-[#D0BCFF]",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <Link

@@ -32,7 +32,7 @@ export function Logo({ className, href = "/", size = "md" }: LogoProps) {
         alt="MakeIT4u"
         width={140}
         height={40}
-        className={cn("object-contain brightness-0 invert", sizeClasses[size])}
+        className={cn("object-contain", sizeClasses[size])}
         priority
       />
     </Link>
