@@ -24,7 +24,7 @@ export const legalDocuments: readonly LegalDocument[] = [
       {
         heading: "Your choices",
         body: [
-          "You may request access to, correction of, or deletion of your personal information at any time by emailing hello@makeit4u.com.",
+          "You may request access to, correction of, or deletion of your personal information at any time by emailing info@makeit4u.com.",
           "Disabling cookies in your browser will not prevent you from using this website.",
         ],
       },

@@ -19,7 +19,7 @@ export const budgetOptions: readonly SelectOption[] = [
 /** Resolvable contact channels (external placeholders were removed). */
 export const networkLinks = [
   { icon: Globe, label: "Website", href: "https://makeit4u.com" },
-  { icon: Mail, label: "Email", href: "mailto:hello@makeit4u.com" },
+  { icon: Mail, label: "Email", href: "mailto:info@makeit4u.com" },
 ] as const;
 
 export const faqs: readonly Faq[] = [

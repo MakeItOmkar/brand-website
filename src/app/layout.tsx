@@ -60,7 +60,7 @@ const organizationJsonLd = {
   name: siteConfig.name,
   url: siteConfig.url,
   description: siteConfig.description,
-  email: "hello@makeit4u.com",
+  email: "info@makeit4u.com",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
