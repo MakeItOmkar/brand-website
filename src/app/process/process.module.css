@@ -10,11 +10,13 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  margin: 10%;
 }
 
 /* ── Hero ── */
 .hero {
   margin-bottom: 80px;
+  margin-top: 15%;
   text-align: center;
 }
 
@@ -26,6 +28,13 @@
   font-weight: 800;
   color: #d0bcff;
   margin: 0 0 12px;
+}
+
+@media (max-width: 425px) {
+  .hero {
+    margin-bottom: 80px;
+    margin-top: 60%;
+  }
 }
 
 @media (min-width: 768px) {
@@ -208,7 +217,7 @@
 .node {
   position: absolute;
   left: 24px;
-  top: 50%;
+  top: 96%;
   transform: translate(-50%, -50%);
   width: 12px;
   height: 12px;
@@ -224,6 +233,7 @@
 @media (min-width: 768px) {
   .node {
     left: 50%;
+    top: 50%;
   }
 }
 
@@ -305,4 +315,3 @@
 .metaArrow {
   color: #958ea0;
 }
-

@@ -50,7 +50,7 @@
 
 @media (min-width: 768px) {
   .heroInner {
-    padding: 0 64px;
+    padding: 0 20px;
   }
 }
 
@@ -200,13 +200,13 @@
   padding: 80px 20px;
   position: relative;
   z-index: 10;
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
   .servicesSection {
-    padding: 80px 64px;
+    padding: 80px 20px;
   }
 }
 
@@ -313,13 +313,13 @@
   padding: 80px 20px;
   position: relative;
   z-index: 10;
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
   .whySection {
-    padding: 80px 64px;
+    padding: 80px 20px;
   }
 }
 

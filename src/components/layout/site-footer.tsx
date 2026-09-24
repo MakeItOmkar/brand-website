@@ -8,9 +8,9 @@ import { siteConfig } from "@/config/site";
 export function SiteFooter() {
   return (
     <footer className="relative z-10 border-t border-white/5 bg-[var(--surface-strong)]">
-      <Container size="wide" className="py-16">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-          <div className="flex flex-col gap-4 md:col-span-2 md:col-auto">
+      <Container size="wide" className="py-16 px-4">
+        <div className="grid grid-cols-1 gap-8 grid-cols-2 md:grid-cols-5">
+          <div className="flex flex-col gap-4 col-span-2 md:col-span-2 md:col-auto">
             <p className="font-display text-2xl font-bold tracking-[-0.02em] text-primary">
               MAKEIT4U
             </p>

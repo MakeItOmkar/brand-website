@@ -17,7 +17,7 @@ interface ContainerProps extends ComponentPropsWithoutRef<"div"> {
 export function Container({ className, size = "content", ...props }: ContainerProps) {
   return (
     <div
-      className={cn("mx-auto w-full px-[var(--page-gutter)]", sizeClasses[size], className)}
+      className={cn("mx-auto w-full", sizeClasses[size], className)}
       {...props}
     />
   );

@@ -30,23 +30,23 @@ export const values: readonly ValueItem[] = [
 
 export const team: readonly TeamMember[] = [
   {
-    name: "Elias Thorne",
+    name: "Vikas Kole",
     role: "Technical Director",
-    skills: ["Architecture", "AI Models"],
+  skills: ["Founder", "Architecture"],
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuDvWWrthn__zQSo4bmoelgmVl6337brJx6w4ZQ6nnWvRE3m_ipAhPyjhSWKaD3MzMsMmrJrFVL1hEg6wqElDelwkQRei64ERQU1gm_Yo3CmvB555tRsB1xDiF6f8o8D1NTBQJTtdSMMxOGDV0saRijfz4SRQB3Ri6ZhrXAoSKMvVysKEbW4AXDG8w0iPP40bFONUX9Nu41lk4I64jsCqVPImavGAPxGYMrJzg_FH_Eau5W-GO0C-rox",
     alt: "A professional, moody portrait of a young male tech founder illuminated by subtle rim lighting in cool blue and soft purple tones against a dark grey background.",
   },
   {
-    name: "Kaelen Voss",
+    name: "Omkar Kumbhar",
     role: "Creative Lead",
-    skills: ["UI/UX", "Motion"],
+    skills: ["Full Stack Developer","UI/UX"],
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB1LuLkloJEw9gVIL8vof1OaSou-YMSPzLyYLKAirzlb-3Rne6bJ1gjXMR3nwUCHzCZpB0nlpghEmQ2fNtjFP4kG_Pef9aP7eOM-Y6wjjW8ulWgyvREQKKyTdO9Ai22F-S7eIYvDWu4VVUnta09Ua_n4Ch5bTJUp5GlXmCJpnl_ycPEMXVsQTHvYUsekLZr5M7EydKiyIWEAN0kk97eThJ8-QyZJPU0SLhERSzlV_0splgrfZNRcLqk",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuApZXUfmnFZE-3gH_ET4ZWt77g_jYBKaSzqwpw2pm5aNtaiAwGmd8GiInCAlPW_wouJ-2yaAtnzX0eazxpChgi9i2YSOrS_-NrhaVvHP12lOgD8L4fBfmccjIXjTTBj6XbuGYwcSPRhAS_4mJa5gLMyfahJAPNCv_15M9tGGnpK1gidlljHHHIyYWxXr5pNUp30d-C8R4beY_CeYKdCHFURXc-EwjZQ66MsCbXsEoKl09fzWCrlnJb5",
     alt: "A striking, professional portrait of a young female lead designer illuminated by high-contrast, moody lighting with neon purple reflections against a pure black background.",
   },
   {
-    name: "Julian Reed",
+    name: "Harshad Hirave",
     role: "Senior Engineer",
     skills: ["Frontend", "WebGL"],
     image:
@@ -54,7 +54,7 @@ export const team: readonly TeamMember[] = [
     alt: "A dramatic portrait of a male senior engineer with low-key lighting, stark shadows and a single streak of cyan light across the side of his face against a deep obsidian background.",
   },
   {
-    name: "Aria Jin",
+    name: "Madhuri Galande",
     role: "Product Strategy",
     skills: ["Research", "Growth"],
     image:

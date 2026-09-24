@@ -30,7 +30,7 @@ export function ProjectGallery({ projects, filters }: ProjectGalleryProps) {
     <>
       <section
         aria-label="Filter projects"
-        className="mb-8 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mb-8 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div className="flex min-w-max items-center gap-3">
           {filters.map((filter) => (
