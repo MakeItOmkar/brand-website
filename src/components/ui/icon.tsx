@@ -3,9 +3,10 @@ import type { LucideIcon, LucideProps } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 
-type IconSize = "sm" | "md" | "lg" | "xl";
+type IconSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 const iconSizes: Record<IconSize, number> = {
+  xs: 14,
   sm: 16,
   md: 20,
   lg: 24,

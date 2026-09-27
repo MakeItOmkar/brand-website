@@ -46,10 +46,10 @@ export const serviceIndex: readonly ServiceIndexLink[] = [
     available: true,
   },
   {
-    slug: "ui-ux-design",
+    slug: "design-branding",
     label: "UI/UX Design",
-    href: "/services",
-    available: false,
+    href: "/services/design-branding",
+    available: true,
   },
   {
     slug: "mobile-app-development",

@@ -34,7 +34,10 @@ export function ServiceIndexSidebar({
       <nav aria-label="Service categories">
         <ul className="flex flex-col gap-1">
           {serviceIndex.map((item) => {
-            const active = item.slug === activeSlug;
+            const active =
+              item.slug === activeSlug ||
+              (item.slug === "design-branding" && activeSlug === "ui-ux-design") ||
+              (item.slug === "ui-ux-design" && activeSlug === "design-branding");
 
             return (
               <li key={item.slug}>
