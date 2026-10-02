@@ -54,14 +54,14 @@ export const serviceIndex: readonly ServiceIndexLink[] = [
   {
     slug: "mobile-app-development",
     label: "Mobile App Development",
-    href: "/services",
-    available: false,
+    href: "/services/mobile-app-development",
+    available: true,
   },
   {
     slug: "custom-software-engineering",
     label: "Custom Software Engineering",
-    href: "/services",
-    available: false,
+    href: "/services/custom-software-engineering",
+    available: true,
   },
   {
     slug: "ai-cloud-integration",
@@ -72,8 +72,8 @@ export const serviceIndex: readonly ServiceIndexLink[] = [
   {
     slug: "technology-consulting",
     label: "Technology Consulting",
-    href: "/services",
-    available: false,
+    href: "/services/technology-consulting",
+    available: true,
   },
   {
     slug: "devops-infrastructure",

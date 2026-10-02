@@ -1,0 +1,182 @@
+/* Section 01 delivery pipeline figure (page-local). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 24px;
+  background: #1b1b1e;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-geist, "Geist", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  color: #e4e1e6;
+}
+
+.titleIcon {
+  color: #d0bcff;
+}
+
+.badge {
+  padding: 4px 10px;
+  background: #1f1f22;
+  border-radius: 9999px;
+  font-family: var(--font-geist, "Geist", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  color: #adc6ff;
+  white-space: nowrap;
+}
+
+/* Stage flow */
+
+.stages {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+/* Filled node — pipeline step. */
+.node {
+  width: 14px;
+  height: 14px;
+  background: #8b5cf6;
+  border: 3px solid #1b1b1e;
+  outline: 1.5px solid #8b5cf6;
+  border-radius: 9999px;
+  z-index: 1;
+}
+
+/* Gate node — quality checkpoint (diamond). */
+.nodeGate {
+  width: 14px;
+  height: 14px;
+  background: #d0bcff;
+  border: 3px solid #1b1b1e;
+  outline: 1.5px solid #d0bcff;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.stageLine {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 14px);
+  width: calc(100% - 28px);
+  height: 1.5px;
+  background: repeating-linear-gradient(
+    90deg,
+    #494454 0,
+    #494454 6px,
+    transparent 6px,
+    transparent 11px
+  );
+}
+
+.stageLabel {
+  font-family: var(--font-geist, "Geist", sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+  color: #e4e1e6;
+}
+
+.stageDetail {
+  font-family: var(--font-plus-jakarta-sans, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #958ea0;
+}
+
+/* Footer stats */
+
+.footer {
+  display: flex;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statLabel {
+  font-family: var(--font-geist, "Geist", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #cbc3d7;
+}
+
+.statValue {
+  font-family: var(--font-plus-jakarta-sans, "Plus Jakarta Sans", sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  color: #d0bcff;
+}
+
+@media (max-width: 720px) {
+  .stages {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .stage {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .stageLine {
+    display: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
