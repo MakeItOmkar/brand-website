@@ -78,8 +78,8 @@ export const serviceIndex: readonly ServiceIndexLink[] = [
   {
     slug: "devops-infrastructure",
     label: "DevOps & Infrastructure",
-    href: "/services",
-    available: false,
+    href: "/services/devops-infrastructure",
+    available: true,
   },
   {
     slug: "qa-security-testing",

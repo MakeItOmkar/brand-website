@@ -85,7 +85,10 @@ export const services = [
       { id: "serverless", title: "Serverless Architecture" },
       { id: "iac", title: "Infrastructure as Code" },
     ],
-    cta: { label: "Discover Cloud", href: "/services/cloud-operations" },
+    cta: {
+      label: "Discover Cloud",
+      href: "/services/devops-infrastructure",
+    },
     metadata: { focus: ["Security", "Resilience", "Release confidence"] },
   },
   {
