@@ -84,8 +84,8 @@ export const serviceIndex: readonly ServiceIndexLink[] = [
   {
     slug: "qa-security-testing",
     label: "QA & Security Testing",
-    href: "/services",
-    available: false,
+    href: "/services/qa-security-testing",
+    available: true,
   },
 ];
 

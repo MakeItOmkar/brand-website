@@ -67,7 +67,10 @@ export const services = [
       { id: "security-checks", title: "Security Vulnerability Checks" },
       { id: "uat", title: "User Acceptance Testing" },
     ],
-    cta: { label: "Learn More", href: "/services/qa-testing" },
+    cta: {
+      label: "Learn More",
+      href: "/services/qa-security-testing",
+    },
     metadata: { focus: ["Reliability", "Regression prevention", "User confidence"] },
   },
   {
