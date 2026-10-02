@@ -106,7 +106,10 @@ export const services = [
       { id: "ai-workflows", title: "Custom AI Workflows" },
       { id: "nlp", title: "Natural Language Processing" },
     ],
-    cta: { label: "Explore AI", href: "/services/ai-solutions" },
+    cta: {
+      label: "Explore AI",
+      href: "/services/ai-cloud-integration",
+    },
     metadata: { focus: ["Adoption", "Efficiency", "Measurable value"] },
   },
   {

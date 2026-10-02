@@ -66,8 +66,8 @@ export const serviceIndex: readonly ServiceIndexLink[] = [
   {
     slug: "ai-cloud-integration",
     label: "AI & Cloud Integration",
-    href: "/services",
-    available: false,
+    href: "/services/ai-cloud-integration",
+    available: true,
   },
   {
     slug: "technology-consulting",
