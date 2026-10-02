@@ -111,7 +111,7 @@ export const overview = {
   number: "01",
   kicker: "Overview",
   title: "Crafted for Distinction in High-Noise Markets",
-  columns: [
+  body: [
     "In an era inundated with prefabricated digital templates and recycled aesthetic motifs, true market leadership demands unmistakable visual distinction. Our studio merges rigorous design engineering with synthetic neo-noir aesthetics to produce brand systems that command immediate authority.",
     "We don't merely draw logos; we codify foundational visual systems. From mathematical type hierarchies to dynamic spatial geometry and tokenized color palettes, our work is engineered for seamless parity between marketing surfaces and core software applications.",
   ],

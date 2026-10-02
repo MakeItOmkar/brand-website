@@ -1,0 +1,124 @@
+/* ── Request topology figure (website-development only) ── */
+.topology {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 32px;
+  border-radius: 16px;
+  background: #0e0e11;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.topologyBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.topologyDots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dotError,
+.dotInfo,
+.dotPrimary {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 9999px;
+}
+
+.dotError {
+  background: rgba(255, 180, 171, 0.7);
+}
+.dotInfo {
+  background: rgba(173, 198, 255, 0.7);
+}
+.dotPrimary {
+  background: rgba(208, 188, 255, 0.7);
+}
+
+.topologyFile {
+  flex: 1;
+  min-width: 0;
+  padding-left: 8px;
+  font-family: var(--font-technical);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 18px;
+  color: #958ea0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topologyBadge {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(208, 188, 255, 0.1);
+  font-family: var(--font-technical);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 18px;
+  color: #d0bcff;
+}
+
+.topologyCanvas {
+  padding: 24px 0 16px;
+  overflow-x: auto;
+}
+
+.topologySvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 460px;
+}
+
+.topologyStats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+}
+
+.statLabel {
+  font-family: var(--font-technical);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #958ea0;
+}
+
+.statValue,
+.statValueAccent {
+  font-family: var(--font-technical);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+}
+
+.statValue {
+  color: #e4e1e6;
+}
+.statValueAccent {
+  color: #d0bcff;
+}
