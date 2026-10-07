@@ -272,8 +272,8 @@ export const legalDocuments: readonly LegalDocument[] = [
           `Business name: ${COMPANY_NAME}.`,
           `Website: ${WEBSITE}.`,
           `Contact email: ${CONTACT_EMAIL}.`,
-          "Business/registered address: [INSERT YOUR ACTUAL BUSINESS OR REGISTERED ADDRESS].",
-          "Phone: [INSERT YOUR BUSINESS PHONE NUMBER, IF APPLICABLE].",
+          // "Business/registered address: [INSERT YOUR ACTUAL BUSINESS OR REGISTERED ADDRESS].",
+          // "Phone: [INSERT YOUR BUSINESS PHONE NUMBER, IF APPLICABLE].",
         ],
       },
 
@@ -565,18 +565,18 @@ export const legalDocuments: readonly LegalDocument[] = [
         heading: "34. Contact",
         body: [
           `For questions about these Terms, contact ${COMPANY_NAME} at ${CONTACT_EMAIL}.`,
-          "Business/registered address: [INSERT ACTUAL ADDRESS].",
-          "Phone: [INSERT ACTUAL PHONE NUMBER, IF APPLICABLE].",
+          // "Business/registered address: [INSERT ACTUAL ADDRESS].",
+          // "Phone: [INSERT ACTUAL PHONE NUMBER, IF APPLICABLE].",
         ],
       },
 
-      {
-        heading: "35. Effective date",
-        body: [
-          "Effective date: [INSERT EFFECTIVE DATE].",
-          "Last updated: [INSERT LAST UPDATED DATE].",
-        ],
-      },
+      // {
+      //   heading: "35. Effective date",
+      //   body: [
+      //     "Effective date: [INSERT EFFECTIVE DATE].",
+      //     "Last updated: [INSERT LAST UPDATED DATE].",
+      //   ],
+      // },
     ],
   },
 ];
