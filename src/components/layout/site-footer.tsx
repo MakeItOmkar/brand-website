@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AnalyticsPreferencesButton } from "@/components/analytics/analytics-preferences-button";
 import { Container } from "@/components/ui/container";
 import { footerColumns, footerDescription } from "@/content/navigation";
 import { siteConfig } from "@/config/site";
@@ -21,6 +22,7 @@ export function SiteFooter() {
               © {new Date().getFullYear()} {siteConfig.name} Creative Technology
               Agency. All rights reserved.
             </p>
+            <AnalyticsPreferencesButton />
           </div>
 
           {footerColumns.map((column) => (

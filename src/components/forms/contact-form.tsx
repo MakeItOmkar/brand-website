@@ -24,18 +24,19 @@ const initialForm: ContactFormState = {
   details: "",
 };
 
+type DeliveryStatus = "complete" | "sheet_only" | "email_fallback";
+
 const fieldClasses =
   "w-full rounded-[0.5rem] border border-input bg-[rgba(19,19,22,0.6)] px-4 py-3 text-base font-medium text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-primary focus:outline-none";
 
 const labelClasses = "type-label mb-2 block text-muted-foreground";
 
-/**
- * Contact inquiry form. Submissions are simulated client-side; wire
- * `handleSubmit` to an API route or email service when one exists.
- */
 export function ContactForm() {
   const [form, setForm] = useState<ContactFormState>(initialForm);
-  const [submitted, setSubmitted] = useState(false);
+  const [deliveryStatus, setDeliveryStatus] = useState<DeliveryStatus | null>(
+    null,
+  );
+  const [errorMessage, setErrorMessage] = useState("");
   const [sending, setSending] = useState(false);
 
   const handleChange = (
@@ -44,22 +45,49 @@ export function ContactForm() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrorMessage("");
     setSending(true);
-    // Simulated submission — wire to an API route or email service later.
-    window.setTimeout(() => {
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          fax_number: new FormData(e.currentTarget).get("fax_number"),
+        }),
+      });
+      const result = (await response.json()) as {
+        delivery?: DeliveryStatus;
+        error?: string;
+      };
+
+      if (!response.ok || !result.delivery) {
+        setErrorMessage(
+          result.error ?? "We could not send your inquiry. Please try again.",
+        );
+        return;
+      }
+
+      setDeliveryStatus(result.delivery);
+    } catch {
+      setErrorMessage(
+        "We could not send your inquiry. Your entries are still here; please try again.",
+      );
+    } finally {
       setSending(false);
-      setSubmitted(true);
-    }, 600);
+    }
   };
 
   const handleReset = () => {
     setForm(initialForm);
-    setSubmitted(false);
+    setDeliveryStatus(null);
+    setErrorMessage("");
   };
 
-  if (submitted) {
+  if (deliveryStatus) {
     return (
       <div role="status" className="flex h-full flex-col items-center justify-center gap-4 p-10 text-center">
         <div className="glass-strong glow-primary flex size-16 items-center justify-center rounded-2xl text-primary">
@@ -67,8 +95,11 @@ export function ContactForm() {
         </div>
         <h2 className="type-h2">Inquiry Received.</h2>
         <p className="max-w-md text-base leading-6 text-muted-foreground">
-          Thanks for reaching out. A member of our team will get back to you
-          within 24 hours.
+          {deliveryStatus === "complete"
+            ? "Thanks for reaching out. Your inquiry has been recorded and our team has been notified. We will get back to you within 24 hours."
+            : deliveryStatus === "sheet_only"
+              ? "Thanks for reaching out. Your inquiry is safely recorded. Our team notification is delayed, but we will get back to you within 24 hours."
+              : "Thanks for reaching out. Our team has received your inquiry by email. Spreadsheet archiving is temporarily unavailable; we will get back to you within 24 hours."}
         </p>
         <button
           type="button"
@@ -83,6 +114,19 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <div
+        aria-hidden="true"
+        className="absolute -left-[10000px] h-px w-px overflow-hidden"
+      >
+        <label htmlFor="fax_number">Leave this field empty</label>
+        <input
+          id="fax_number"
+          name="fax_number"
+          type="text"
+          tabIndex={-1}
+          autoComplete="new-password"
+        />
+      </div>
       <div className="grid grid-cols-1 gap-6 xs:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClasses}>
@@ -173,6 +217,8 @@ export function ContactForm() {
           id="details"
           name="details"
           required
+          minLength={10}
+          maxLength={5_000}
           rows={5}
           placeholder="Tell us about your objectives, timeline, and any specific requirements..."
           value={form.details}
@@ -186,6 +232,11 @@ export function ContactForm() {
           <Icon icon={Lock} size="sm" />
           <span>Your information is secure and confidential.</span>
         </p>
+        {errorMessage && (
+          <p role="alert" className="text-sm text-red-300">
+            {errorMessage}
+          </p>
+        )}
         <button
           type="submit"
           disabled={sending}

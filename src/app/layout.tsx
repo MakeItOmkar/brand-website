@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { AnalyticsConsent } from "@/components/analytics/analytics-consent";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { themeScript } from "@/lib/theme";
 import { brandFont, technicalFont, monoFont } from "./fonts";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             {children}
           </main>
           <SiteFooter />
+          <AnalyticsConsent />
         </ThemeProvider>
       </body>
     </html>

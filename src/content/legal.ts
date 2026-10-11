@@ -108,10 +108,19 @@ export const legalDocuments: readonly LegalDocument[] = [
       {
         heading: "8. Analytics",
         body: [
-          "We may use privacy-conscious analytics or third-party analytics services to understand website traffic, performance, and user interactions.",
-          "Analytics information may include pages visited, approximate geographic information, device information, browser information, referral sources, and interaction data.",
-          "Where applicable, analytics providers may process information on our behalf under their own privacy terms and contractual safeguards.",
+          "Optional first-party website analytics are disabled unless you choose Allow analytics using the website's privacy choices. You may decline or change your choice at any time using the persistent Privacy choices control.",
+          "If enabled, analytics record page paths, timestamps, a random session-scoped pseudonymous identifier, the referring website's origin, allowlisted UTM campaign values, broad browser/operating-system/device categories, and selected call-to-action clicks. We do not send contact-form values, passwords, raw browser user-agent strings, or full referrer URLs to analytics.",
+          "Visitor events are stored in a MongoDB Atlas visitorEvents collection and expire after the configured retention period, which defaults to 395 days and can be set between 30 and 730 days. Short-lived rate-limit records use HMAC-protected request identities and expire automatically.",
           "We do not intentionally use analytics to sell your personal information.",
+        ],
+      },
+
+      {
+        heading: "Website inquiries",
+        body: [
+          "When you submit a contact inquiry, we use the name, email address, selected service, estimated budget, and project details you provide to respond to your request.",
+          "Inquiry details are sent to our configured email inbox and saved in a restricted-access Google Sheets spreadsheet. Contact-form values are not stored in the website's MongoDB analytics database.",
+          "If one delivery integration is temporarily unavailable, we attempt the other and report the delivery status. If both fail, the form remains available for you to retry. Please do not include passwords, payment credentials, or other highly sensitive information in project details.",
         ],
       },
 

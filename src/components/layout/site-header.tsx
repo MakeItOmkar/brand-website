@@ -62,6 +62,7 @@ export function SiteHeader() {
 
         <Link
           href={headerCta.href}
+          data-analytics-cta="header-quote"
           className="motion-button type-button hidden rounded-[0.5rem] bg-gradient-to-br from-[#d0bcff] to-[#6d3bd7] px-6 py-2 text-white hover:shadow-[0_0_20px_rgba(109,59,215,0.5)] md:inline-flex"
         >
           {headerCta.label}

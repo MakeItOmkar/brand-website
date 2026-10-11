@@ -32,6 +32,9 @@ export function ServiceBottomCta({
             <Button
               key={action.label}
               href={action.href}
+              data-analytics-cta={
+                action.href === "/contact" ? "service-contact" : undefined
+              }
               variant={action.variant}
               radius="full"
               rightIcon={

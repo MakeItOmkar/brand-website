@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Rocket } from "lucide-react";
 
 import { Button, Container, Icon } from "@/components/ui";
@@ -65,6 +64,11 @@ export default function HomePage() {
               <Button
                 key={action.href}
                 href={action.href}
+                data-analytics-cta={
+                  action.href === "/work"
+                    ? "home-explore-work"
+                    : "home-process"
+                }
                 variant={action.variant === "primary" ? "primary" : "secondary"}
                 radius="full"
               >
