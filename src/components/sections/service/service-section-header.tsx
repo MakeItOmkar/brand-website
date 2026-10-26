@@ -19,7 +19,9 @@ export function ServiceSectionHeader({
     <>
       <div className={styles.sectionKickerRow}>
         <span className={styles.sectionKickerLabel}>
-          {number} // {kicker}
+          {number} 
+          {/* //  */}
+          {kicker}
         </span>
         <div className={styles.sectionDivider} aria-hidden="true" />
       </div>
