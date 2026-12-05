@@ -51,10 +51,14 @@ export function ProjectGallery({ projects, filters }: ProjectGalleryProps) {
             : "";
 
           return (
-            <article
+            <a
               key={project.slug}
               className={styles.projectCard}
               style={{ "--project-hue": hue } as React.CSSProperties}
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Visit ${project.title}`}
             >
               <div className={styles.preview} aria-hidden="true">
                 <div className={styles.browserBar}>
@@ -87,29 +91,12 @@ export function ProjectGallery({ projects, filters }: ProjectGalleryProps) {
                 </p>
 
                 <div className={styles.projectLinks}>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={styles.projectLink}
-                    >
-                      Visit website <Icon icon={ArrowRight} size="sm" />
-                    </a>
-                  )}
-                  {project.repositoryUrl && (
-                    <a
-                      href={project.repositoryUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={styles.sourceLink}
-                    >
-                      Source code
-                    </a>
-                  )}
+                  <span className={styles.projectLink}>
+                    Visit website <Icon icon={ArrowRight} size="sm" />
+                  </span>
                 </div>
               </div>
-            </article>
+            </a>
           );
         })}
       </section>
