@@ -52,7 +52,7 @@ function ProjectDetail({ project }: { project: Project }) {
             {project.categories.map((category) => (
               <span key={category} className={styles.tag}>{category}</span>
             ))}
-            <span className={styles.year}>{project.year}</span>
+            {project.year && <span className={styles.year}>{project.year}</span>}
           </div>
           <h1 className={styles.title}>{project.title}</h1>
           <p className={styles.lead}>{project.description}</p>
@@ -76,16 +76,22 @@ function ProjectDetail({ project }: { project: Project }) {
           </div>
 
           <aside className={styles.aside}>
-            <h2 className={styles.sectionTitle}>Technologies</h2>
-            <ul className={styles.techList}>
-              {project.technologies.map((tech) => (
-                <li key={tech} className={styles.techItem}>{tech}</li>
-              ))}
-            </ul>
-            <Link href="/contact" className={styles.cta}>
-              Start a Similar Project
-              <Icon icon={ArrowRight} size="sm" />
-            </Link>
+            {project.technologies.length > 0 && (
+              <>
+                <h2 className={styles.sectionTitle}>Technologies</h2>
+                <ul className={styles.techList}>
+                  {project.technologies.map((tech) => (
+                    <li key={tech} className={styles.techItem}>{tech}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {project.liveUrl && (
+              <a href={project.liveUrl} className={styles.cta} target="_blank" rel="noreferrer">
+                Visit live project
+                <Icon icon={ArrowRight} size="sm" />
+              </a>
+            )}
           </aside>
         </div>
       </article>

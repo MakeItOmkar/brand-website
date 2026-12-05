@@ -13,4 +13,6 @@ export interface Project {
   image: string;
   alt: string;
   featured?: boolean;
+  liveUrl?: string;
+  repositoryUrl?: string;
 }

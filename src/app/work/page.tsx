@@ -22,11 +22,11 @@ export default function WorkPage() {
         {/* ── Hero ── */}
         <header className={styles.hero}>
           <h1 className={styles.heroTitle}>
-            Things We&apos;ve <span>Made.</span>
+            Selected <span>Work.</span>
           </h1>
           <p className={styles.heroLead}>
-            A curated selection of our finest digital engineering and creative
-            design work. We build immersive experiences for visionary brands.
+            A collection of websites, tools, and digital experiences I&apos;ve
+            designed and built for clients and personal projects.
           </p>
         </header>
 
